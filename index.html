@@ -1,0 +1,152 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Canteen</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Campus<span>Canteen</span></a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#javascript">JavaScript Lab</a></li>
+                <li><a href="#cart">My Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-tag">WELCOME TO CAMPUS CANTEEN</p>
+            <h1>Good Food, Good Mood!</h1>
+            <p>Delicious food, fresh flavours and happy moments. Your favourite campus food destination!</p>
+            <a href="#menu" class="main-btn">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <section class="about section">
+        <p class="small-heading">ABOUT US</p>
+        <h2>Welcome to Campus Canteen</h2>
+        <p>We serve delicious, fresh and affordable food for students. Enjoy your favourite meals with your friends!</p>
+    </section>
+
+    <section class="menu-section section" id="menu">
+        <p class="small-heading">TASTY AND FRESH</p>
+        <h2>Our Popular Food Items</h2>
+        <p class="section-description">Choose your favourite food and add it to your cart.</p>
+
+        <div class="menu-tools">
+            <input type="text" id="foodSearch" placeholder="Search your favourite food...">
+            <select id="foodCategory">
+                <option value="All">All Food</option>
+                <option value="Meals">Meals</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Drinks">Drinks</option>
+            </select>
+        </div>
+
+        <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="cart-section section" id="cart">
+        <p class="small-heading">YOUR ORDER</p>
+        <h2>My Shopping Cart</h2>
+        <div id="cartItems" class="cart-items">
+            Your cart is empty.
+        </div>
+        <div class="bill-box">
+            <p>Subtotal: <span id="subtotal">₹0</span></p>
+            <p>GST (5%): <span id="gst">₹0</span></p>
+            <p>Discount (10%): <span id="discount">₹0</span></p>
+            <h3>Total: <span id="total">₹0</span></h3>
+            <button class="main-btn" id="orderButton">Place Order</button>
+            <p id="orderMessage"></p>
+        </div>
+    </section>
+
+    <section class="lab-section section" id="javascript">
+        <p class="small-heading">PRACTICAL DEMONSTRATION</p>
+        <h2>JavaScript Concepts</h2>
+        <p class="section-description">Explore JavaScript concepts through simple interactive examples.</p>
+
+        <div class="demo-grid">
+
+            <div class="demo-card">
+                <h3>1. Variables and Scope</h3>
+                <p>Demonstration of var, let and const.</p>
+                <button class="demo-btn" id="variableButton">Show Variables</button>
+                <pre id="variableOutput"></pre>
+            </div>
+
+            <div class="demo-card">
+                <h3>2. JavaScript Functions</h3>
+                <p>Function declaration, expression and arrow function.</p>
+                <button class="demo-btn" id="functionButton">Show Functions</button>
+                <pre id="functionOutput"></pre>
+            </div>
+
+            <div class="demo-card">
+                <h3>3. Mouse Events</h3>
+                <div class="mouse-area" id="mouseArea">Try Mouse Events Here!</div>
+                <p id="mouseOutput">Move or click your mouse on the box.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>4. Keyboard Events</h3>
+                <input type="text" id="keyboardInput" placeholder="Type something here">
+                <p id="keyboardOutput">Keyboard activity will appear here.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>5. Form Events</h3>
+                <form id="demoForm">
+                    <input type="text" id="studentName" placeholder="Enter your name" required>
+                    <input type="email" id="studentEmail" placeholder="Enter your email" required>
+                    <button class="demo-btn" type="submit">Submit Details</button>
+                </form>
+                <p id="formOutput"></p>
+            </div>
+
+            <div class="demo-card">
+                <h3>6. Event Listeners</h3>
+                <button class="demo-btn" id="eventButton">Click Event</button>
+                <button class="demo-btn" id="removeEventButton">Remove Listener</button>
+                <p id="eventOutput">Click the first button to test the event listener.</p>
+            </div>
+
+            <div class="demo-card">
+                <h3>7. Popup Boxes</h3>
+                <button class="demo-btn" id="alertButton">Alert</button>
+                <button class="demo-btn" id="confirmButton">Confirm</button>
+                <button class="demo-btn" id="promptButton">Prompt</button>
+                <p id="popupOutput"></p>
+            </div>
+
+            <div class="demo-card">
+                <h3>8. Custom Event</h3>
+                <button class="demo-btn" id="customEventButton">Trigger Custom Event</button>
+                <p id="customEventOutput">Click to trigger a custom event.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h2>Campus Canteen</h2>
+        <p>Good Food, Good Mood!</p>
+        <p>© 2026 Campus Canteen. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
