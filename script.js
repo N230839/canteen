@@ -1,5 +1,4 @@
 
-// FOOD ITEMS
 const foods = [
     {
         id: 1,
@@ -7,14 +6,15 @@ const foods = [
         category: "Meals",
         price: 150,
         description: "Delicious and spicy chicken biryani.",
-        image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
+        image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500"
+    },
     {
         id: 2,
         name: "Cheese Burger",
         category: "Snacks",
         price: 100,
         description: "Juicy burger with cheese and vegetables.",
-        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"
     },
     {
         id: 3,
@@ -22,7 +22,7 @@ const foods = [
         category: "Snacks",
         price: 180,
         description: "Fresh pizza topped with cheese.",
-        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
     },
     {
         id: 4,
@@ -30,7 +30,7 @@ const foods = [
         category: "Snacks",
         price: 70,
         description: "Crispy and golden potato fries.",
-        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"
     },
     {
         id: 5,
@@ -38,7 +38,7 @@ const foods = [
         category: "Snacks",
         price: 80,
         description: "Fresh sandwich with vegetables.",
-        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700"
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500"
     },
     {
         id: 6,
@@ -46,7 +46,7 @@ const foods = [
         category: "Drinks",
         price: 90,
         description: "Creamy and delicious chocolate shake.",
-        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700"
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500"
     },
     {
         id: 7,
@@ -54,7 +54,7 @@ const foods = [
         category: "Meals",
         price: 120,
         description: "Complete and tasty vegetarian meal.",
-        image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
+        image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=500"
     },
     {
         id: 8,
@@ -62,7 +62,7 @@ const foods = [
         category: "Drinks",
         price: 60,
         description: "Refreshing fresh fruit juice.",
-        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700"
+        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"
     },
     {
         id: 9,
@@ -70,25 +70,33 @@ const foods = [
         category: "Meals",
         price: 130,
         description: "Creamy and tasty pasta.",
-        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"
+        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500"
     }
 ];
 
-// VARIABLES AND SCOPE
 var canteenName = "Campus Canteen";
 let studentCount = 100;
 const taxRate = 0.05;
 
+let cart = [];
+
+// AOS LIBRARY
+
+AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+});
+
 // FUNCTION SCOPE EXAMPLE
+
 function showCanteenName() {
     let message = "Welcome to " + canteenName;
     return message;
 }
 
-// CART
-let cart = [];
-
 // DISPLAY FOOD ITEMS
+
 function displayFoods(foodList) {
     const foodGrid = document.getElementById("foodGrid");
 
@@ -101,7 +109,7 @@ function displayFoods(foodList) {
 
     foodList.forEach(function(food) {
         foodGrid.innerHTML += `
-            <div class="food-card">
+            <div class="food-card" data-aos="zoom-in">
                 <img src="${food.image}" alt="${food.name}"
                      onerror="this.src='https://placehold.co/600x400?text=Food+Image'">
                 <div class="food-info">
@@ -117,11 +125,14 @@ function displayFoods(foodList) {
             </div>
         `;
     });
+
+    AOS.refreshHard();
 }
 
 displayFoods(foods);
 
 // SEARCH FOOD
+
 document.getElementById("foodSearch").addEventListener("input", function() {
     const searchValue = this.value.toLowerCase();
 
@@ -133,6 +144,7 @@ document.getElementById("foodSearch").addEventListener("input", function() {
 });
 
 // FILTER FOOD CATEGORY
+
 document.getElementById("foodCategory").addEventListener("change", function() {
     const selectedCategory = this.value;
     const searchValue = document.getElementById("foodSearch").value.toLowerCase();
@@ -150,6 +162,7 @@ document.getElementById("foodCategory").addEventListener("change", function() {
 });
 
 // ADD FOOD TO CART
+
 function addToCart(foodId) {
     const selectedFood = foods.find(function(food) {
         return food.id === foodId;
@@ -172,6 +185,7 @@ function addToCart(foodId) {
 }
 
 // REMOVE FOOD FROM CART
+
 function removeFromCart(foodId) {
     cart = cart.filter(function(item) {
         return item.id !== foodId;
@@ -181,6 +195,7 @@ function removeFromCart(foodId) {
 }
 
 // CHANGE QUANTITY
+
 function changeQuantity(foodId, amount) {
     const item = cart.find(function(food) {
         return food.id === foodId;
@@ -198,6 +213,7 @@ function changeQuantity(foodId, amount) {
 }
 
 // DISPLAY CART AND BILL
+
 function renderCart() {
     const cartItems = document.getElementById("cartItems");
 
@@ -239,6 +255,7 @@ function renderCart() {
 }
 
 // PLACE ORDER
+
 document.getElementById("orderButton").addEventListener("click", function() {
     if (cart.length === 0) {
         alert("Please add food items to your cart first!");
@@ -254,7 +271,8 @@ document.getElementById("orderButton").addEventListener("click", function() {
         "Thank you! Your order has been placed successfully.";
 });
 
-// 1. VARIABLES AND SCOPE DEMONSTRATION
+// VARIABLES AND SCOPE DEMONSTRATION
+
 document.getElementById("variableButton").addEventListener("click", function() {
     let output = "";
 
@@ -271,28 +289,24 @@ document.getElementById("variableButton").addEventListener("click", function() {
     document.getElementById("variableOutput").textContent = output;
 });
 
-// 2. FUNCTIONS DEMONSTRATION
+// FUNCTIONS DEMONSTRATION
+
 document.getElementById("functionButton").addEventListener("click", function() {
 
-    // Function Declaration
     function addNumbers(a, b) {
         return a + b;
     }
 
-    // Function Expression
     const multiplyNumbers = function(a, b) {
         return a * b;
     };
 
-    // Arrow Function
     const subtractNumbers = (a, b) => a - b;
 
-    // Anonymous Function
     const divideNumbers = function(a, b) {
         return a / b;
     };
 
-    // IIFE
     const iifeResult = (function() {
         return "IIFE executed successfully";
     })();
@@ -307,7 +321,8 @@ document.getElementById("functionButton").addEventListener("click", function() {
     document.getElementById("functionOutput").textContent = output;
 });
 
-// 3. MOUSE EVENTS
+// MOUSE EVENTS
+
 const mouseArea = document.getElementById("mouseArea");
 const mouseOutput = document.getElementById("mouseOutput");
 
@@ -333,7 +348,8 @@ mouseArea.addEventListener("mouseup", function() {
     mouseOutput.textContent = "Mouse Up Event!";
 });
 
-// 4. KEYBOARD EVENTS
+// KEYBOARD EVENTS
+
 const keyboardInput = document.getElementById("keyboardInput");
 const keyboardOutput = document.getElementById("keyboardOutput");
 
@@ -345,7 +361,8 @@ keyboardInput.addEventListener("keyup", function(event) {
     keyboardOutput.textContent = "Key Up: " + event.key;
 });
 
-// 5. FORM EVENTS
+// FORM EVENTS
+
 const studentName = document.getElementById("studentName");
 const studentEmail = document.getElementById("studentEmail");
 
@@ -371,7 +388,8 @@ document.getElementById("demoForm").addEventListener("submit", function(event) {
     this.reset();
 });
 
-// 6. EVENT LISTENER
+// EVENT LISTENERS
+
 function eventDemo() {
     document.getElementById("eventOutput").textContent =
         "Button click event is working!";
@@ -383,10 +401,11 @@ document.getElementById("removeEventButton").addEventListener("click", function(
     document.getElementById("eventButton").removeEventListener("click", eventDemo);
 
     document.getElementById("eventOutput").textContent =
-        "Event listener removed. Click Event button again to test.";
+        "Event listener removed.";
 });
 
-// 7. POPUP BOXES
+// POPUP BOXES
+
 document.getElementById("alertButton").addEventListener("click", function() {
     alert("Welcome to Campus Canteen!");
 });
@@ -405,10 +424,9 @@ document.getElementById("promptButton").addEventListener("click", function() {
         name ? "Hello " + name + "! Welcome." : "You did not enter your name.";
 });
 
-// 8. CUSTOM EVENT
-const customEventButton = document.getElementById("customEventButton");
+// CUSTOM EVENTS
 
-customEventButton.addEventListener("click", function() {
+document.getElementById("customEventButton").addEventListener("click", function() {
     const foodEvent = new CustomEvent("foodSelected", {
         detail: {
             message: "Custom event triggered successfully!"
@@ -424,6 +442,7 @@ document.addEventListener("foodSelected", function(event) {
 });
 
 // MOBILE MENU
+
 document.getElementById("menuToggle").addEventListener("click", function() {
     document.getElementById("navLinks").classList.toggle("show");
 });

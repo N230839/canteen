@@ -116,7 +116,7 @@ header {
 
 .main-btn:hover {
     background: #bd591b;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .section {
@@ -239,6 +239,7 @@ header {
 
 .add-btn:hover, .demo-btn:hover {
     background: #e77e2d;
+    transform: translateY(-2px);
 }
 
 .cart-section {
@@ -266,6 +267,11 @@ header {
     padding: 6px 10px;
     border-radius: 4px;
     cursor: pointer;
+}
+
+.cart-row button:hover {
+    background: #e77e2d;
+    color: white;
 }
 
 .bill-box {
@@ -296,6 +302,7 @@ header {
 #orderMessage {
     color: #24753b;
     font-weight: bold;
+    margin-top: 15px;
 }
 
 .lab-section {
