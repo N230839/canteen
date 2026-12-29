@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,249 +8,211 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- AOS Library -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
 
-    <!-- AOS JavaScript -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.2/css/hover-min.css">
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
-    <!-- CountUp Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.10.1/countUp.min.js" defer></script>
 
-    <!-- Our JavaScript -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar">
-            <a href="#home" class="logo">Campus <span>Canteen</span></a>
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo hvr-grow">Campus <span>Canteen</span></a>
 
-            <button class="menu-toggle" id="menuToggle">☰</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#cart">Cart</a></li>
-                <li><a href="#javascript">JavaScript Lab</a></li>
-            </ul>
-        </nav>
-    </header>
+        <ul class="nav-links" id="navLinks">
+            <li><a class="hvr-underline-from-center" href="#home">Home</a></li>
+            <li><a class="hvr-underline-from-center" href="#about">About Us</a></li>
+            <li><a class="hvr-underline-from-center" href="#menu">Menu</a></li>
+            <li><a class="hvr-underline-from-center" href="#cart">Cart</a></li>
+            <li><a class="hvr-underline-from-center" href="#javascript">JavaScript Lab</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <!-- HOME SECTION -->
-    <section class="hero" id="home">
-        <div class="hero-content" data-aos="fade-up">
-            <p class="hero-tag">WELCOME TO CAMPUS CANTEEN</p>
-            <h1>Fresh Food, Happy Mood!</h1>
-            <p>
-                Enjoy delicious food, refreshing drinks and tasty snacks
-                at affordable prices. Your favourite campus food is just
-                a few clicks away.
-            </p>
-            <a href="#menu" class="main-btn">Explore Menu</a>
-        </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section class="section" id="about">
-        <div class="about" data-aos="fade-up">
-            <p class="small-heading">ABOUT US</p>
-            <h2>Good Food, Great Moments</h2>
-            <p>
-                Campus Canteen provides fresh, delicious and affordable
-                food for students. From tasty meals to refreshing drinks,
-                we make every break more enjoyable. Our goal is to serve
-                quality food and make ordering simple and convenient.
-            </p>
-        </div>
-    </section>
-
-    <!-- COUNTUP STATISTICS SECTION -->
-    <section class="section stats-section" id="statistics">
-        <p class="small-heading" data-aos="fade-up">OUR ACHIEVEMENTS</p>
-        <h2 data-aos="fade-up">Campus Canteen in Numbers</h2>
-
-        <div class="stats-grid">
-            <div class="stat-card" data-aos="zoom-in">
-                <h3><span class="counter" id="foodCount">0</span>+</h3>
-                <p>Food Items</p>
-            </div>
-
-            <div class="stat-card" data-aos="zoom-in">
-                <h3><span class="counter" id="categoryCount">0</span></h3>
-                <p>Food Categories</p>
-            </div>
-
-            <div class="stat-card" data-aos="zoom-in">
-                <h3><span class="counter" id="activityCount">0</span></h3>
-                <p>JavaScript Activities</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- MENU SECTION -->
-    <section class="section menu-section" id="menu">
-        <p class="small-heading" data-aos="fade-up">OUR MENU</p>
-        <h2 data-aos="fade-up">Explore Our Delicious Food</h2>
-        <p class="section-description" data-aos="fade-up">
-            Choose your favourite food and add it to your cart.
+<section class="hero" id="home">
+    <div class="hero-content" data-aos="fade-up">
+        <p class="hero-tag">WELCOME TO CAMPUS CANTEEN</p>
+        <h1>Fresh Food, Happy Mood!</h1>
+        <p>
+            Enjoy delicious food, refreshing drinks and tasty snacks
+            at affordable prices. Your favourite campus food is just
+            a few clicks away.
         </p>
+        <a href="#menu" class="main-btn hvr-float-shadow">Explore Menu</a>
+    </div>
+</section>
 
-        <div class="menu-tools" data-aos="fade-up">
-            <input
-                type="text"
-                id="foodSearch"
-                placeholder="Search for food..."
-            >
+<section class="section" id="about">
+    <div class="about" data-aos="fade-up">
+        <p class="small-heading">ABOUT US</p>
+        <h2>Good Food, Great Moments</h2>
+        <p>
+            Campus Canteen provides fresh, delicious and affordable
+            food for students. From tasty meals to refreshing drinks,
+            we make every break more enjoyable. Our goal is to serve
+            quality food and make ordering simple and convenient.
+        </p>
+    </div>
+</section>
 
-            <select id="foodCategory">
-                <option value="All">All Categories</option>
-                <option value="Meals">Meals</option>
-                <option value="Snacks">Snacks</option>
-                <option value="Drinks">Drinks</option>
-            </select>
+<section class="section stats-section" id="statistics">
+    <p class="small-heading" data-aos="fade-up">OUR ACHIEVEMENTS</p>
+    <h2 data-aos="fade-up">Campus Canteen in Numbers</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card hvr-float-shadow" data-aos="zoom-in">
+            <h3><span class="counter" id="foodCount" data-count="12">0</span>+</h3>
+            <p>Food Items</p>
         </div>
 
-        <div class="food-grid" id="foodGrid"></div>
-    </section>
-
-    <!-- CART SECTION -->
-    <section class="section cart-section" id="cart">
-        <p class="small-heading" data-aos="fade-up">YOUR CART</p>
-        <h2 data-aos="fade-up">Your Food Orders</h2>
-
-        <div class="cart-items" id="cartItems" data-aos="fade-up">
-            Your cart is empty.
+        <div class="stat-card hvr-float-shadow" data-aos="zoom-in">
+            <h3><span class="counter" id="categoryCount" data-count="4">0</span></h3>
+            <p>Food Categories</p>
         </div>
 
-        <div class="bill-box" data-aos="fade-up">
-            <p>
-                <span>Subtotal:</span>
-                <span id="subtotal">₹0.00</span>
-            </p>
+        <div class="stat-card hvr-float-shadow" data-aos="zoom-in">
+            <h3><span class="counter" id="activityCount" data-count="8">0</span></h3>
+            <p>JavaScript Activities</p>
+        </div>
+    </div>
+</section>
 
-            <p>
-                <span>GST (5%):</span>
-                <span id="gst">₹0.00</span>
-            </p>
+<section class="section menu-section" id="menu">
+    <p class="small-heading" data-aos="fade-up">OUR MENU</p>
+    <h2 data-aos="fade-up">Explore Our Delicious Food</h2>
 
-            <p>
-                <span>Discount:</span>
-                <span id="discount">₹0.00</span>
-            </p>
+    <p class="section-description" data-aos="fade-up">
+        Choose your favourite food and add it to your cart.
+    </p>
 
-            <h3>
-                <span>Total:</span>
-                <span id="total">₹0.00</span>
-            </h3>
+    <div class="menu-tools" data-aos="fade-up">
+        <input type="text" id="foodSearch" placeholder="Search for food...">
 
-            <button class="main-btn" id="orderButton">
-                Place Order
+        <select id="foodCategory">
+            <option value="All">All Categories</option>
+            <option value="Meals">Meals</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Desserts">Desserts</option>
+        </select>
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+</section>
+
+<section class="section cart-section" id="cart">
+    <p class="small-heading" data-aos="fade-up">YOUR CART</p>
+    <h2 data-aos="fade-up">Your Food Orders</h2>
+
+    <div class="cart-items" id="cartItems" data-aos="fade-up">
+        Your cart is empty.
+    </div>
+
+    <div class="bill-box" data-aos="fade-up">
+        <p><span>Subtotal:</span><span id="subtotal">₹0.00</span></p>
+        <p><span>GST (5%):</span><span id="gst">₹0.00</span></p>
+        <p><span>Discount:</span><span id="discount">₹0.00</span></p>
+
+        <h3><span>Total:</span><span id="total">₹0.00</span></h3>
+
+        <button class="main-btn hvr-float-shadow" id="orderButton">
+            Place Order
+        </button>
+
+        <p id="orderMessage"></p>
+    </div>
+</section>
+
+<section class="section lab-section" id="javascript">
+    <p class="small-heading" data-aos="fade-up">LEARN JAVASCRIPT</p>
+    <h2 data-aos="fade-up">JavaScript Lab Activities</h2>
+
+    <p class="section-description" data-aos="fade-up">
+        Explore JavaScript concepts through simple interactive examples.
+    </p>
+
+    <div class="demo-grid">
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Variables and Scope</h3>
+            <p>Demonstration of var, let, const and scope.</p>
+            <button class="demo-btn hvr-sweep-to-right" id="variableButton">Show Variables</button>
+            <pre id="variableOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>JavaScript Functions</h3>
+            <p>Examples of different types of functions.</p>
+            <button class="demo-btn hvr-sweep-to-right" id="functionButton">Show Functions</button>
+            <pre id="functionOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Mouse Events</h3>
+            <p>Move, click or double-click inside this area.</p>
+            <div class="mouse-area" id="mouseArea">Interact With Me!</div>
+            <pre id="mouseOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Keyboard Events</h3>
+            <p>Type something to see keyboard events.</p>
+            <input type="text" id="keyboardInput" placeholder="Type here...">
+            <pre id="keyboardOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Form Events</h3>
+            <form id="demoForm">
+                <input type="text" id="studentName" placeholder="Enter your name" required>
+                <input type="email" id="studentEmail" placeholder="Enter your email" required>
+                <button type="submit" class="demo-btn hvr-sweep-to-right">Submit Details</button>
+            </form>
+            <pre id="formOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Event Listeners</h3>
+            <p>Click the button to test an event listener.</p>
+            <button class="demo-btn hvr-sweep-to-right" id="eventButton">Click Me</button>
+            <button class="demo-btn hvr-sweep-to-right" id="removeEventButton">Remove Listener</button>
+            <pre id="eventOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Popup Boxes</h3>
+            <p>Examples of alert, confirm and prompt boxes.</p>
+            <button class="demo-btn hvr-sweep-to-right" id="alertButton">Alert</button>
+            <button class="demo-btn hvr-sweep-to-right" id="confirmButton">Confirm</button>
+            <button class="demo-btn hvr-sweep-to-right" id="promptButton">Prompt</button>
+            <pre id="popupOutput"></pre>
+        </div>
+
+        <div class="demo-card hvr-float-shadow" data-aos="fade-up">
+            <h3>Custom Events</h3>
+            <p>Create and trigger a custom JavaScript event.</p>
+            <button class="demo-btn hvr-sweep-to-right" id="customEventButton">
+                Trigger Custom Event
             </button>
-
-            <p id="orderMessage"></p>
+            <pre id="customEventOutput"></pre>
         </div>
-    </section>
 
-    <!-- JAVASCRIPT LAB SECTION -->
-    <section class="section lab-section" id="javascript">
-        <p class="small-heading" data-aos="fade-up">LEARN JAVASCRIPT</p>
-        <h2 data-aos="fade-up">JavaScript Lab Activities</h2>
-        <p class="section-description" data-aos="fade-up">
-            Explore JavaScript concepts through simple interactive examples.
-        </p>
+    </div>
+</section>
 
-        <div class="demo-grid">
-
-            <!-- VARIABLES -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Variables and Scope</h3>
-                <p>Demonstration of var, let, const and scope.</p>
-                <button class="demo-btn" id="variableButton">
-                    Show Variables
-                </button>
-                <pre id="variableOutput"></pre>
-            </div>
-
-            <!-- FUNCTIONS -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>JavaScript Functions</h3>
-                <p>Examples of different types of functions.</p>
-                <button class="demo-btn" id="functionButton">
-                    Show Functions
-                </button>
-                <pre id="functionOutput"></pre>
-            </div>
-
-            <!-- MOUSE EVENTS -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Mouse Events</h3>
-                <p>Move, click or double-click inside this area.</p>
-                <div class="mouse-area" id="mouseArea">
-                    Interact With Me!
-                </div>
-                <pre id="mouseOutput"></pre>
-            </div>
-
-            <!-- KEYBOARD EVENTS -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Keyboard Events</h3>
-                <p>Type something to see keyboard events.</p>
-                <input type="text" id="keyboardInput" placeholder="Type here...">
-                <pre id="keyboardOutput"></pre>
-            </div>
-
-            <!-- FORM EVENTS -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Form Events</h3>
-                <form id="demoForm">
-                    <input type="text" id="studentName" placeholder="Enter your name" required>
-                    <input type="email" id="studentEmail" placeholder="Enter your email" required>
-                    <button type="submit" class="demo-btn">Submit Details</button>
-                </form>
-                <pre id="formOutput"></pre>
-            </div>
-
-            <!-- EVENT LISTENERS -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Event Listeners</h3>
-                <p>Click the button to test an event listener.</p>
-                <button class="demo-btn" id="eventButton">Click Me</button>
-                <button class="demo-btn" id="removeEventButton">Remove Listener</button>
-                <pre id="eventOutput"></pre>
-            </div>
-
-            <!-- POPUP BOXES -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Popup Boxes</h3>
-                <p>Examples of alert, confirm and prompt boxes.</p>
-                <button class="demo-btn" id="alertButton">Alert</button>
-                <button class="demo-btn" id="confirmButton">Confirm</button>
-                <button class="demo-btn" id="promptButton">Prompt</button>
-                <pre id="popupOutput"></pre>
-            </div>
-
-            <!-- CUSTOM EVENTS -->
-            <div class="demo-card" data-aos="fade-up">
-                <h3>Custom Events</h3>
-                <p>Create and trigger a custom JavaScript event.</p>
-                <button class="demo-btn" id="customEventButton">
-                    Trigger Custom Event
-                </button>
-                <pre id="customEventOutput"></pre>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer data-aos="fade-up">
-        <h2>Campus Canteen</h2>
-        <p>Fresh Food, Happy Mood!</p>
-        <p>© 2026 Campus Canteen. All Rights Reserved.</p>
-    </footer>
+<footer data-aos="fade-up">
+    <h2 class="hvr-grow">Campus Canteen</h2>
+    <p>Fresh Food, Happy Mood!</p>
+    <p>© 2026 Campus Canteen. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
